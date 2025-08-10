@@ -1,0 +1,24 @@
+Test Case ID,Title,User,Preconditions,Step Number,Action,Expected Result,Notes
+TC-001,"Add three least expensive products, remove second-least, checkout and verify pricing & order confirmation",standard_user,User on https://www.saucedemo.com/v1/ and logged in as standard_user/secret_sauce,1,Navigate to https://www.saucedemo.com/v1/,Login page loads.,"Verify cart icon count updates correctly; validate subtotal, tax, and total calculations."
+,,,,2,Login with standard_user / secret_sauce,Inventory page is displayed.,
+,,,,3,Identify the three least expensive products by sorting prices ascending,Three lowest-priced products are identified.,
+,,,,4,Add the three least expensive products to cart,Cart badge shows 3; buttons reflect removal state.,
+,,,,5,Open cart page,Cart page loads showing the three added items.,
+,,,,6,"Verify products A, B, C present with correct names and prices","All three items appear, names and prices match inventory.",
+,,,,7,Remove second-least expensive product (B),Product B is removed; cart badge shows 2.,
+,,,,8,Verify remaining items are A and C,Only A and C remain with correct names and prices.,
+,,,,9,Click Checkout,Checkout information page loads.,
+,,,,10,"Enter First Name, Last Name, Postal Code and continue",Overview page loads.,
+,,,,11,"Verify overview: item names (A, C), prices, subtotal, tax, and total",All validations pass; pricing math is correct.,
+,,,,12,Click Finish,Order confirmation page loads.,
+,,,,13,Verify confirmation message,Confirmation displayed with 'THANK YOU FOR YOUR ORDER'.,
+TC-002,Navigate to third highest-priced product and verify name & price consistency,standard_user,User logged in as standard_user/secret_sauce on inventory page.,1,Login with standard_user / secret_sauce,Inventory page appears.,Ensure name and price displayed match exactly; ignore sorting errors if product list loads slowly.
+,,,,2,Sort products by price descending and identify third highest-priced product (P),Product P is identified.,
+,,,,3,Click on product P’s name to open details page,Product detail page for P loads.,
+,,,,4,Verify product name on details page matches inventory name,Names match exactly.,
+,,,,5,Verify product price on details page matches inventory price,Prices match exactly.,
+TC-003,Navigate to third highest-priced product as problem_user and verify name & price consistency,problem_user,User logged in as problem_user/secret_sauce on inventory page,1,Login with problem_user / secret_sauce,Inventory page appears.,problem_user may have visual glitches; verify name and price regardless.
+,,,,2,Sort products by price descending and identify third highest-priced product (P),Product P is identified.,
+,,,,3,Click on product P’s name to open details page,Product detail page for P loads.,
+,,,,4,Verify product name on details page matches inventory name,Names match exactly.,
+,,,,5,Verify product price on details page matches inventory price,Prices match exactly.,

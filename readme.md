@@ -8,38 +8,66 @@ This repository contains **automated tests** for [Sauce Demo](https://www.sauced
 - Check prices
 - Complete checkouts
 
-🔍 **In Plain English:**  
-We've created "robot scripts" that:
-1. Pretend to be a human user shopping on the website
-2. Check if everything works correctly
-3. Run these checks 100x faster than a real person
-4. Never get tired or need coffee breaks!
+## 🔍 Features
+
+- **TypeScript Implementation**: Strong typing and better maintainability
+- **Page Object Model**: Modular and reusable page components
+- **Parallel Execution**: Optimized test execution with worker threads
+- **Comprehensive Reporting**: Detailed Allure reports with screenshots and videos
+- **Cross-browser Testing**: Support for Chromium, Firefox, and WebKit
+- **CI/CD Ready**: Configured for continuous integration
+
+## 🏗️ Project Structure
+
+```
+project/
+├── tests/            # Test suites
+├── pages/            # Page Object Models
+├── utils/            # Helper functions
+├── data/             # Test data
+├── allure-report/    # Test reports
+└── config files      # TypeScript and Playwright configs
 
 ---
+## 🚀 Getting Started
 
-## 🗂️ WHERE EVERYTHING LIVES (Project Structure)
-sauce-demo-tests/
-├── tests/ # All test scripts
-│ ├── tc_001... # Test 1: Buying cheapest items
-│ ├── tc_002... # Test 2: Checking prices
-│ └── tc_003... # Test 3: Special user tests
-│
-├── utils/ # Helper tools
-│ └── page-manager.ts # "Remote control" for pages
-│
-├── pages/ # Page blueprints
-│ ├── inventoryPage.ts # Product list page
-│ ├── checkoutPage.ts # Checkout process
-│ └── productDetailsPage.ts # Item details
-│
-├── data/ # All test data
-│ └── test-data.ts # Usernames, passwords, etc.
-│
-└── playwright.config.ts # Test settings
+### Prerequisites
 
-text
+- Node.js >= 18
+- npm (Node Package Manager)
 
----
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/Suryaaa007/saucedemo-playwright-e2e.git
+cd saucedemo-pw-ts-automation
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Install Playwright browsers:
+```bash
+npx playwright install
+```
+## 🎯 Running Tests
+
+### Test Execution Commands
+
+```bash
+# Run all tests
+npm run test
+
+# Run with UI mode
+npm run test:headed
+
+# Run with Allure reporting
+npm run test:allure       # Run tests with Allure reporter
+npm run allure:report     # Generate and open Allure report
+```
 
 ## 🔍 WHAT WE'RE TESTING (Test Cases)
 
@@ -70,35 +98,27 @@ text
 
 ---
 
-## 🛠️ GETTING STARTED
+## 🛠️ Framework Components
 
-### 1. INSTALL EVERYTHING (One Time Setup)
-```bash
-# Download all required tools
-npm install
+### Page Objects
+- `LoginPage`: Authentication flows
+- `InventoryPage`: Product listing and management
+- `CheckoutPage`: Purchase process
+- `BasePage`: Common functionality
+- `ProductDetailspage`: sorting of products 
 
-# Install browsers for testing
-npx playwright install
-2. RUNNING TESTS
-Run all tests:
+### Utilities
+- `PageManager`: Page object initialization and management
+- `TestHelper`: Common test utilities
+- `ReportHelper`: Reporting utilities
 
-bash
-npx playwright test
-Run specific test:
 
-bash
-npx playwright test tests/tc_001_checkout_least_expensive.spec.ts
-See tests running (like a real user):
 
-bash
-npx playwright test --headed
-3. VIEW RESULTS
-See pretty test reports:
 
-bash
-npx playwright show-report
 🆘 HELP FOR BEGINNERS
 🔑 Key Terms Explained:
+
+
 
 Page Manager = Like a TV remote - switches between different website pages
 
