@@ -25,7 +25,6 @@ project/
 ├── pages/            # Page Object Models
 ├── utils/            # Helper functions
 ├── data/             # Test data
-├── allure-report/    # Test reports
 └── config files      # TypeScript and Playwright configs
 
 ---
@@ -40,7 +39,7 @@ project/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Suryaaa007/saucedemo-playwright-e2e.git
+git clone https://github.com/Suryaaa007/saucedemo-playwright.git
 cd saucedemo-pw-ts-automation
 ```
 
